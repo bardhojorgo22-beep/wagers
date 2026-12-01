@@ -8,7 +8,7 @@
 
 Built on [Gno.land](https://gno.land) for the Gnome Tavern hackathon.
 
-**Try it in 60 seconds:** open the [web app](https://tavern-wagers.vercel.app). It shows sample data (demo mode) while the testnet package waits for approval: open *Friday Chess Club*, then the disputed *Darts, best of 3* bet and the *Friday poker night* group bet.
+**Try it in 60 seconds:** open the [web app](https://tavern-wagers.vercel.app). It runs on live testnet data: open *Friday Chess Club*, then the *Rematch* bet (Bob lied and the judges caught him) and the *Friday poker night* group bet.
 
 **Web app:** https://tavern-wagers.vercel.app · **Realm:** https://onyx.testnets.gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5
 
