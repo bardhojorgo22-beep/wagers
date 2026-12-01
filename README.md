@@ -144,7 +144,7 @@ Onyx parks new packages until its package approver enables them, so the page may
 python3 -m http.server 8080 -d web   # then open http://localhost:8080
 ```
 
-Pick **Testnet**, **Local (gnodev)** or **Demo** in the top bar. Demo mode uses sample data shaped exactly like the realm's JSON (see `web/demo.js`), so anyone can click through every screen, including a live dispute and an open group bet, without a wallet. The hosted app falls back to it automatically while the testnet package waits for approval. The gnoweb pages work on their own too: every action there is a pre-filled transaction link.
+Pick **Testnet**, **Local (gnodev)** or **Demo** in the top bar. Demo mode uses sample data shaped exactly like the realm's JSON (see `web/demo.js`), so anyone can click through every screen, including a live dispute and an open group bet, without a wallet. The hosted app falls back to it automatically if the testnet package is ever unreachable. The gnoweb pages work on their own too: every action there is a pre-filled transaction link.
 
 ## Run it locally
 
