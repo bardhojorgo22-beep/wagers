@@ -22,6 +22,6 @@ Two ways to use it: a web app (Adena wallet) that only shows the buttons that ar
 - Web app: https://tavern-wagers.vercel.app (live on testnet: open Friday Chess Club)
 - Repo: https://github.com/bardhojorgo22-beep/wagers
 - Live: https://onyx.testnets.gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5
-- Demo video: (paste the YouTube link)
+- Demo video: https://youtu.be/qjmG2O0IYfM
 
 **Tags:** Gno, Smart Contracts, DeFi, Social, Gaming
