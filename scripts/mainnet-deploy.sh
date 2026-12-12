@@ -19,7 +19,7 @@ fi
 echo "Key OK: $addr"
 gnokey query "bank/balances/$OWNER" -remote "$REMOTE" | grep -oE '[0-9]+ugnot' | head -1 | awk '{printf "Mainnet balance: %.2f GNOT\n", $1/1000000}'
 
-if gnokey query vm/qfile -data "$PKG" -remote "$REMOTE" >/dev/null 2>&1; then
+if gnokey query vm/qrender -data "$PKG:" -remote "$REMOTE" 2>&1 | grep -q "Tavern Wagers"; then
   echo "Already deployed on mainnet: https://gno.land/r/$OWNER/tavernwagers/v5"; exit 0
 fi
 
