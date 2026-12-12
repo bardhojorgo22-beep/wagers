@@ -4,6 +4,14 @@
 const REALM_OWNER = "g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx";
 
 const NETWORKS = {
+  mainnet: {
+    label: "Mainnet (gnoland-1)",
+    chainId: "gnoland-1",
+    rpc: "https://rpc.gno.land:443",
+    gnoweb: "https://gno.land",
+    pkg: `gno.land/r/${REALM_OWNER}/tavernwagers/v5`,
+    versions: ["v5"],
+  },
   onyx: {
     label: "Testnet (onyx-1)",
     chainId: "onyx-1",
@@ -39,7 +47,7 @@ function savedNet() {
 }
 
 const state = {
-  net: NETWORKS[savedNet()] ? savedNet() : "onyx",
+  net: NETWORKS[savedNet()] ? savedNet() : "mainnet",
   account: null, // g1 address once connected
 };
 
@@ -773,6 +781,11 @@ async function route() {
     else if (parts[0] === "pool" && parts[1]) await pagePool(parseInt(parts[1], 10));
     else await pageHome();
   } catch (e) {
+    if (e.message === "NOT_ENABLED" && !savedNet() && state.net === "mainnet") {
+      switchNet("onyx", false);
+      toast("Mainnet isn't live yet, so you're seeing the testnet.");
+      return;
+    }
     if (e.message === "NOT_ENABLED" && !savedNet() && state.net === "onyx") {
       switchNet("demo", false);
       toast("The testnet version is waiting for approval, so you're seeing sample data.");
