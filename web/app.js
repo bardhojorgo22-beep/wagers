@@ -134,6 +134,7 @@ async function call(func, args, sendUgnot = 0) {
     if (!state.account) return false;
   }
   try {
+    await ensureChain();
     toast("Confirm in Adena…");
     const res = await window.adena.DoContract({
       messages: [{
@@ -171,6 +172,23 @@ function friendlyError(msg) {
 // ---------------------------------------------------------------------------
 // Wallet
 
+// ensureChain makes Adena use the network picked in the top bar. Mainnet and
+// testnet share the same realm path, so a transaction signed on the wrong
+// chain would silently land on the other network. Throws if it can't switch.
+async function ensureChain() {
+  const want = net().chainId;
+  let acc = await window.adena.GetAccount();
+  if (acc.status === "success" && acc.data.chainId === want) return;
+  if (state.net === "local") {
+    await window.adena.AddNetwork({ chainId: "dev", chainName: "Gnodev", rpcUrl: net().rpc });
+  }
+  await window.adena.SwitchNetwork(want);
+  acc = await window.adena.GetAccount();
+  if (acc.status !== "success" || acc.data.chainId !== want) {
+    throw new Error(`Switch Adena to ${net().label} and try again`);
+  }
+}
+
 async function connect() {
   if (net().demo) {
     await ensureDemo();
@@ -189,13 +207,7 @@ async function connect() {
     if (acc.status !== "success") throw new Error(acc.message || "Could not read account");
     state.account = acc.data.address;
     try { localStorage.setItem("tw-connected", "1"); } catch (_) {}
-    const chain = acc.data.chainId;
-    if (chain !== net().chainId) {
-      if (state.net === "local") {
-        await window.adena.AddNetwork({ chainId: "dev", chainName: "Gnodev", rpcUrl: net().rpc });
-      }
-      await window.adena.SwitchNetwork(net().chainId);
-    }
+    await ensureChain();
     renderTop();
     route();
   } catch (e) {
@@ -892,7 +904,9 @@ renderTop();
   } else if (was && window.adena) {
     try {
       const acc = await window.adena.GetAccount();
-      if (acc.status === "success") {
+      // Only reconnect silently if the wallet is already on this network;
+      // otherwise "Connect Adena" switches it explicitly.
+      if (acc.status === "success" && acc.data.chainId === net().chainId) {
         state.account = acc.data.address;
         renderTop();
       }
