@@ -1,5 +1,14 @@
 # 🍺 Tavern Wagers
 
+| | |
+|---|---|
+| **Mainnet (gnoland-1)** | https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 |
+| **Realm path** | `gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5` |
+| **Demo table (mainnet)** | https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:table/1 · settled bet: [`:bet/1`](https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:bet/1) |
+| **Testnet (onyx-1)** | https://onyx.testnets.gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 |
+| **Web app** | https://tavern-wagers.vercel.app (opens on mainnet; switch to testnet in the top bar) |
+| **Demo video** | https://youtu.be/qjmG2O0IYfM |
+
 [![test](https://github.com/bardhojorgo22-beep/wagers/actions/workflows/test.yml/badge.svg)](https://github.com/bardhojorgo22-beep/wagers/actions/workflows/test.yml)
 
 ![Tavern Wagers](web/cover.png)
@@ -8,9 +17,7 @@
 
 Built on [Gno.land](https://gno.land) for the Gnome Tavern hackathon.
 
-**Try it in 60 seconds:** open the [web app](https://tavern-wagers.vercel.app). It runs on live testnet data: open *Friday Chess Club*, then the *Rematch* bet (Bob lied and the judges caught him) and the *Friday poker night* group bet.
-
-**Demo video:** https://youtu.be/qjmG2O0IYfM · **Web app:** https://tavern-wagers.vercel.app · **Realm:** https://onyx.testnets.gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5
+**Try it in 60 seconds:** open the [web app](https://tavern-wagers.vercel.app). It opens on **mainnet**: open *Tavern Wagers demo* and its settled bet *Demo: Host beats Bob at chess* (both players reported the same result, so the realm paid out instantly). For the dispute flow, switch the top bar to **Testnet (onyx-1)** and open *Friday Chess Club*: the *Rematch* bet (Bob lied and the judges caught him) and the *Friday poker night* group bet.
 
 ## The problem
 
@@ -129,12 +136,18 @@ Pages: `:` (home), `:table/<id>`, `:bet/<id>`, `:pool/<id>`.
 
 ## Deployment
 
-- Network: Gno.land testnet **onyx-1**
+The same realm path is live on both networks, with identical code.
+
+**Mainnet (gnoland-1)**
 - Realm: `gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5`
+- Page: https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5
+- Deployed in block **2231729** (AddPkg, tx `02E89E0F…D42CF292`) by `g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx`
+- Demo table: [`:table/1`](https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:table/1) with one settled bet [`:bet/1`](https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:bet/1), created by `scripts/mainnet-demo.sh` (log: [docs/DEVLOG.md](docs/DEVLOG.md))
+
+**Testnet (onyx-1)**
 - Page: https://onyx.testnets.gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5
 - Submitted in block **1427064**, tx `o0E/oP/eRvNyaipey9CdOlhKar7BpX+TuraQioJIOeo=`
-
-Onyx parks new packages until its package approver enables them, so the page may show "Not Yet Enabled" for a while after deploying.
+- Onyx parks new packages until its package approver enables them, so the page may show "Not Yet Enabled" for a while after deploying.
 
 ## Web app
 
@@ -144,7 +157,7 @@ Onyx parks new packages until its package approver enables them, so the page may
 python3 -m http.server 8080 -d web   # then open http://localhost:8080
 ```
 
-Pick **Testnet**, **Local (gnodev)** or **Demo** in the top bar. Demo mode uses sample data shaped exactly like the realm's JSON (see `web/demo.js`), so anyone can click through every screen, including a live dispute and an open group bet, without a wallet. The hosted app falls back to it automatically if the testnet package is ever unreachable. The gnoweb pages work on their own too: every action there is a pre-filled transaction link.
+The app opens on **Mainnet (gnoland-1)**; pick **Testnet (onyx-1)**, **Local (gnodev)** or **Demo** in the top bar (the choice is remembered). Before every transaction the app checks which chain Adena is on and switches it to the network shown in the top bar, or stops and asks you to switch: mainnet and testnet use the same realm path, so this keeps a click on "Mainnet" from landing on testnet. Demo mode uses sample data shaped exactly like the realm's JSON (see `web/demo.js`), so anyone can click through every screen, including a live dispute and an open group bet, without a wallet. If the realm is ever unreachable, the hosted app falls back to testnet and then to sample data, and says so in a toast. The gnoweb pages work on their own too: every action there is a pre-filled transaction link.
 
 ## Run it locally
 
@@ -164,6 +177,8 @@ To play the same story on the real testnet (small stakes) once the package is en
 ```sh
 bash scripts/testnet-demo.sh       # funds the demo accounts from your key, then runs the scenario on onyx-1
 ```
+
+The mainnet demo table was created with `bash scripts/mainnet-demo.sh`: it shows the plan, waits for "yes", asks the `main` key password once, simulates and caps every transaction, and refuses to run if mainnet already has a table. `REHEARSAL=1 bash scripts/mainnet-demo.sh` runs the same steps against a local gnodev (`scripts/dev.sh`) with throwaway keys.
 
 ## Tests
 
