@@ -1,0 +1,153 @@
+# mainnet demo run 2026-12-15T17:12:03Z
+# before: main 39763964ugnot, demo-bob 0ugnot
+
+>> [main] fund demo-bob with 2 GNOT
+   gnokey maketx send -to g1rmme0557und5zxsqredce67seglmlpwp9gnwt2 -send 2000000ugnot -gas-fee 100000ugnot -gas-wanted 30000000 -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 main
+   Enter password.
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   1238255
+   HEIGHT:     2308936
+   EVENTS:     [{"from":"g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx","to":"g1rmme0557und5zxsqredce67seglmlpwp9gnwt2","coins":[{"denom":"ugnot","amount":2000000}]}]
+   INFO:       
+   TX HASH:    ZXCaj+jY6R+hHuzLjt0V/JXG9jTNeJCKAvq9RMbsHbE=
+
+>> [main] CreateTable
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func CreateTable -args Tavern Wagers demo -args Host -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 main
+   Enter password.
+   (1 int)
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   6477306
+   HEIGHT:     2308937
+   STORAGE DELTA:  7470 bytes
+   STORAGE FEE:    747000ugnot
+   TOTAL TX COST:  847000ugnot
+   EVENTS:     [{"bytes_delta":7470,"fee_delta":{"denom":"ugnot","amount":747000},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    dvW6VNr+UR7EGSJ8/kYZi+B+JxxoCd1ebPURrAIirQ8=
+
+>> [main] AddMember Bob to table 1
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func AddMember -args 1 -args g1rmme0557und5zxsqredce67seglmlpwp9gnwt2 -args Bob -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 main
+   Enter password.
+   
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   7424892
+   HEIGHT:     2308938
+   STORAGE DELTA:  3299 bytes
+   STORAGE FEE:    329900ugnot
+   TOTAL TX COST:  429900ugnot
+   EVENTS:     [{"bytes_delta":3299,"fee_delta":{"denom":"ugnot","amount":329900},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    yDqXpp4b6fNH/htZqhsLXiUE7giFVBiVklGs/7XJT1k=
+
+>> [main] CreateBet at table 1
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func CreateBet -send 110000ugnot -args 1 -args Demo: Host beats Bob at chess -args Bob -args 100000 -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 main
+   Enter password.
+   (1 int)
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   9828731
+   HEIGHT:     2308939
+   STORAGE DELTA:  6536 bytes
+   STORAGE FEE:    653600ugnot
+   TOTAL TX COST:  753600ugnot
+   EVENTS:     [{"from":"g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx","to":"g1rdg56twc3gq02yap2sd0y3ekj8dm8xljumxn4y","coins":[{"denom":"ugnot","amount":110000}]},{"bytes_delta":6536,"fee_delta":{"denom":"ugnot","amount":653600},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    UKYtxGX25aMRn9puBrTD/TqYoj/OynuSVG6411Ixp1s=
+
+>> [demo-bob] AcceptBet 1
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func AcceptBet -send 110000ugnot -args 1 -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 demo-bob
+   Enter password.
+   
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   8784907
+   HEIGHT:     2308940
+   STORAGE DELTA:  1150 bytes
+   STORAGE FEE:    115000ugnot
+   TOTAL TX COST:  215000ugnot
+   EVENTS:     [{"from":"g1rmme0557und5zxsqredce67seglmlpwp9gnwt2","to":"g1rdg56twc3gq02yap2sd0y3ekj8dm8xljumxn4y","coins":[{"denom":"ugnot","amount":110000}]},{"bytes_delta":1150,"fee_delta":{"denom":"ugnot","amount":115000},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    /yes1zb9pHBzNIYBRAR3/3chNXEc65lXWoDB+GtK+BM=
+
+>> [main] Report a on bet 1
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func Report -args 1 -args a -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 main
+   Enter password.
+   
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   6152315
+   HEIGHT:     2308941
+   STORAGE DELTA:  155 bytes
+   STORAGE FEE:    15500ugnot
+   TOTAL TX COST:  115500ugnot
+   EVENTS:     [{"bytes_delta":155,"fee_delta":{"denom":"ugnot","amount":15500},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    HutilfEt+6/2oK1O5lWtKyd0Rx0Raue+pPxmKtpCKA4=
+
+>> [demo-bob] Report a on bet 1
+   gnokey maketx call -pkgpath gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5 -func Report -args 1 -args a -gas-fee 100000ugnot -gas-wanted 30000000 -max-deposit 2000000ugnot -broadcast -chainid gnoland-1 -remote https://rpc.gno.land:443 demo-bob
+   Enter password.
+   
+   
+   
+   OK!
+   GAS WANTED: 30000000
+   GAS USED:   10864551
+   HEIGHT:     2308942
+   STORAGE DELTA:  8632 bytes
+   STORAGE FEE:    863200ugnot
+   TOTAL TX COST:  963200ugnot
+   EVENTS:     [{"from":"g1rdg56twc3gq02yap2sd0y3ekj8dm8xljumxn4y","to":"g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx","coins":[{"denom":"ugnot","amount":200000}]},{"from":"g1rdg56twc3gq02yap2sd0y3ekj8dm8xljumxn4y","to":"g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx","coins":[{"denom":"ugnot","amount":10000}]},{"from":"g1rdg56twc3gq02yap2sd0y3ekj8dm8xljumxn4y","to":"g1rmme0557und5zxsqredce67seglmlpwp9gnwt2","coins":[{"denom":"ugnot","amount":10000}]},{"bytes_delta":8632,"fee_delta":{"denom":"ugnot","amount":863200},"pkg_path":"gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5"}]
+   INFO:       
+   TX HASH:    GX1Lzikd0lh5L58Wk1esFcONzof9Mu9YuTEPs8k1Qag=
+
+# after: main 35617964ugnot, demo-bob 721800ugnot
+
+>> render table 1
+height: 0
+data: [← All tables](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5)
+
+# 🍺 Tavern Wagers demo
+
+Table #1 · owner **Host** · 2 members
+
+[🎲 New 1v1 bet](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=CreateBet&tableID=1) · [🙋 Open challenge](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=CreateBet&opponentName=anyone&tableID=1) · [🃏 New group bet](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=CreatePool&acceptFewJudges=false&payout=100&tableID=1) · [👋 Add member (owner only)](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=AddMember&tableID=1) · [✏️ Change your nickname](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=SetNickname&tableID=1) · [🚪 Leave](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=LeaveTable&tableID=1)
+
+## 🏆 Leaderboard
+
+| # | Member | Net | W | L | D | Disputes lost | Judged | |
+|---|---|---|---|---|---|---|---|---|
+| 1 | **Host** 👑 | +0.1 GNOT | 1 | 0 | 0 | 0 | 0 | [🎲 Challenge](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=CreateBet&opponentName=Host&tableID=1) |
+| 2 | **Bob** | -0.1 GNOT | 0 | 1 | 0 | 0 | 0 | [🎲 Challenge](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5$help&func=CreateBet&opponentName=Bob&tableID=1) |
+
+## 📜 Activity
+
+- 🏆 Host beat Bob: Demo: Host beats Bob at chess (+0.1 GNOT) _(Dec 15, 18:12)_
+- 🤝 Bob accepted Host's bet: Demo: Host beats Bob at chess _(Dec 15, 18:12)_
+- 🎲 Host challenged Bob: Demo: Host beats Bob at chess (0.1 GNOT) _(Dec 15, 18:12)_
+- 👋 Bob joined the table _(Dec 15, 18:12)_
+- 🍺 Host opened the table _(Dec 15, 18:12)_
+
+## 🎲 Bets
+
+| Bet | Players | Stake | Status |
+|---|---|---|---|
+| [Demo: Host beats Bob at chess](/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:bet/1) | **Host** vs **Bob** | 0.1 GNOT | ✅ settled: Host won |
+
+
+Table: https://gno.land/r/g1sgp0eyezdescdtzd32n2vdktazva4nyt9ppmcx/tavernwagers/v5:table/1
+Bet id: 1
